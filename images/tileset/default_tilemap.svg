@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="210mm"
+   height="297mm"
+   viewBox="0 0 210 297"
+   version="1.1"
+   id="svg5"
+   inkscape:version="1.1.2 (b8e25be833, 2022-02-05)"
+   sodipodi:docname="default_tilemap.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview7"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:document-units="px"
+     showgrid="false"
+     showguides="false"
+     inkscape:guide-bbox="true"
+     inkscape:zoom="8.1993004"
+     inkscape:cx="102.99659"
+     inkscape:cy="-8.0494672"
+     inkscape:window-width="1280"
+     inkscape:window-height="657"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1"
+     inkscape:snap-object-midpoints="true"
+     inkscape:snap-nodes="false">
+    <sodipodi:guide
+       position="4.233333,292.76668"
+       orientation="1,0"
+       id="guide1536" />
+    <sodipodi:guide
+       position="25.398407,291.9456"
+       orientation="1,0"
+       id="guide849" />
+    <sodipodi:guide
+       position="21.153655,293.85041"
+       orientation="1,0"
+       id="guide999" />
+    <sodipodi:guide
+       position="21.86032,292.76694"
+       orientation="0,-1"
+       id="guide1001" />
+    <sodipodi:guide
+       position="23.283333,294.88333"
+       orientation="1,0"
+       id="guide38" />
+    <sodipodi:guide
+       position="11.530045,297.02068"
+       orientation="1,0"
+       id="guide1279" />
+  </sodipodi:namedview>
+  <defs
+     id="defs2" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <rect
+       style="fill:#858585;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:0;stroke-miterlimit:4;stroke-dasharray:none"
+       id="rect65"
+       width="4.2333331"
+       height="4.2333331"
+       x="4.2333331"
+       y="0"
+       inkscape:export-filename="C:\Users\sethe\Project\game_node\public\images\tileset\default_tilemap.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96" />
+    <rect
+       style="fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:0;stroke-miterlimit:4;stroke-dasharray:none"
+       id="rect65-5"
+       width="4.2333331"
+       height="4.2333331"
+       x="8.4666662"
+       y="0"
+       inkscape:export-filename="C:\Users\sethe\Project\game_node\public\images\tileset\default_tilemap.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96" />
+    <rect
+       style="fill:#0000ff;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:0;stroke-miterlimit:4;stroke-dasharray:none"
+       id="rect65-5-1"
+       width="4.2333331"
+       height="4.2333331"
+       x="12.7"
+       y="0"
+       inkscape:export-filename="C:\Users\sethe\Project\game_node\public\images\tileset\default_tilemap.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96" />
+    <rect
+       style="fill:#ff0000;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:0;stroke-miterlimit:4;stroke-dasharray:none"
+       id="rect65-5-1-0"
+       width="4.2333331"
+       height="4.2333331"
+       x="16.933332"
+       y="0"
+       inkscape:export-filename="C:\Users\sethe\Project\game_node\public\images\tileset\default_tilemap.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96" />
+    <rect
+       style="fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:0;stroke-miterlimit:4;stroke-dasharray:none"
+       id="rect65-1"
+       width="4.2333331"
+       height="4.2333331"
+       x="0"
+       y="2.7755576e-17"
+       inkscape:export-filename="C:\Users\sethe\Project\game_node\public\images\tileset\default_tilemap.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96" />
+    <circle
+       style="fill:#ffff00;stroke-width:0"
+       id="path1003"
+       cx="23.283333"
+       cy="2.1166666"
+       r="1.8520833"
+       inkscape:export-filename="C:\Users\sethe\Project\game_node\public\images\tileset\default_tilemap.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96" />
+    <path
+       id="path144"
+       style="fill:#cccccc;stroke:#000000;stroke-width:0.0478319;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="m 29.296814,0.46225375 -0.01512,0.0127058 -0.745233,0.43093512 -1.820099,1.53304803 -0.298985,-0.2971702 -0.1552,0.1307309 0.310481,0.2874866 -0.769571,0.6482013 -0.137589,-0.1367525 -0.148741,0.1252831 0.24673,0.2452333 0.0035,-0.00303 0.244746,0.2432611 0.148741,-0.1252831 -0.136934,-0.136097 0.769572,-0.6482014 0.286827,0.3061974 0.155202,-0.1307308 -0.298324,-0.2965139 1.820096,-1.5330483 0.530254,-0.64461002 0.0079,-0.006654 -0.0051,0.002946 z"
+       inkscape:export-filename="C:\Users\sethe\Project\game_node\public\images\tileset\default_tilemap.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96" />
+  </g>
+</svg>

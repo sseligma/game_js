@@ -1,0 +1,30 @@
+<canvas id="gameCanvas" width="640" height="640" style="border: 1px solid black;">
+  Fallback text: Your browser does not support the HTML canvas.
+</canvas>
+
+<script type="module">
+  import Game from './model/game/Game.js';
+  import Bsp from './model/map/Bsp.js';
+  import Map from './model/map/Map.js';
+  import Viewport from './ui/Viewport.js';
+  import Input from './ui/Input.js';
+  import ClientAction from './ui/ClientAction.js';
+  
+
+  window['canvas'] = document.getElementById('gameCanvas');
+  window['context'] = canvas.getContext('2d');
+  window['tileset'] = new Image();
+  window['game'] = new Game();
+  window['input'] = new Input(window);
+  tileset.onload = () => {
+    window['viewport'] = new Viewport(game);
+    viewport.render();
+  };
+
+  tileset.src = 'images/tileset/default_tileset.png';
+
+</script>
+
+
+
+
