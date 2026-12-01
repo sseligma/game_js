@@ -8,7 +8,8 @@ export default class Viewport {
     this.player = game.actors[game.player_id];
     this.tile_width
     let map_params =  game.worlds[game.world_id].maps[game.map_id].map_params;
-    this.tiles = game.worlds[game.world_id].maps[game.map_id].tiles;
+    //this.tiles = game.worlds[game.world_id].maps[game.map_id].tiles;
+    this.locations = game.worlds[game.world_id].maps[game.map_id].locations;
     this.tile_height = map_params.tile_height;
     this.tile_width = map_params.tile_width;
     this.tileset_tiles_wide = 7;
@@ -36,7 +37,6 @@ export default class Viewport {
   }
   */
   positionCamera() {
-    console.log(this.player.location);
     var x1;
     var y1;
     var x2;
@@ -117,7 +117,7 @@ export default class Viewport {
     for (var y = this.camera.p1.y; y <= this.camera.p2.y; y++) {
       for (var x = this.camera.p1.x; x <= this.camera.p2.x; x++) {
         try {
-          tile = this.tiles[y][x];
+          tile = this.locations[y][x].tile;
         }
         catch (e) {
           console.log('error finding tile at x = ' + x + ' y = ' + y);
@@ -129,7 +129,7 @@ export default class Viewport {
     
     // render objects and actors
     let actor_keys = Object.keys(game.actors);
-    console.log(actor_keys);
+    //console.log(actor_keys);
     /*
     let actor_key = null;
     let actor_x = null;
@@ -150,7 +150,6 @@ export default class Viewport {
     for (var i = 0; i < actor_keys.length; i++) {
       let actor_id = actor_keys[i];
       let actor = game.actors[actor_id];
-      console.log(actor.tile);
       this.drawTile(actor.location.x, actor.location.y, offset_x,offset_y, actor.tile);
     }
   }

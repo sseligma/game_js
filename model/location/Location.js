@@ -6,4 +6,10 @@ export default class Location {
     this.x = x;
     this.y = y;
   }
+
+  static location_type = {
+    '1': 'wall',
+    '2': 'floor'
+  };
+  
 }

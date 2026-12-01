@@ -1,4 +1,5 @@
 import Bsp from './Bsp.js';
+import LocationData from '../location/LocationData.js';
 
 export default class Map {
 
@@ -31,6 +32,19 @@ export default class Map {
             break;
         }
         break; 
+    }
+    this.buildLocations();
+  }
+
+  buildLocations() {
+    this.locations = [];
+    for (var y = 0; y < this.tiles.length; y++) {
+      this.locations[y] = [];
+      for (var x = 0; x < this.tiles[y].length; x++) {
+        let tile = this.tiles[y][x];
+        let location_type = tile;
+        this.locations[y][x] = new LocationData(tile,location_type);
+      }
     }
   }
 
