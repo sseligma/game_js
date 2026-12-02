@@ -320,6 +320,12 @@ export default class Rec {
       return room;
     }
   
+    getRandomPoint() {
+      let x_offset = Math.ceil(this.getWidth() * Math.random());
+      let y_offset = Math.ceil(this.getHeight() * Math.random());
+      return new Point(this.p1.x + x_offset,this.p1.y + y_offset);
+    }
+
     render(tile_width, tile_height) {
       return;
       //console.log('render p1.x = ' + this.p1.x + ' p1.y = ' + this.p1.y + ' p2.x = ' + this.p2.x + ' p2.y = ' + this.p2.y);

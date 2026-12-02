@@ -49,6 +49,6 @@ export default class Map {
   }
 
   getStartPosition() {
-    return this.rooms[0].p1;
+    return this.rooms[Math.floor(this.rooms.length * Math.random())].getRandomPoint();
   }
 }
