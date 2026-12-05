@@ -17,22 +17,26 @@ export default class Bsp {
       split_chance: 0.75,
       split_range: 0.6,
       fit_range: [0.5,1],
-      end_condition: new EndCondition('min_area',550),
+      end_condition: new EndCondition('min_area',100),
       min_room_height: 10,
       min_room_width: 10,
-      min_room_area: 110
+      min_room_area: 100,
+      min_room_count: 4
     }
   }
  
   constructor(map_params) {
     this.map_params = map_params;
-    this.container = new Rec(new Point(0,0), new Point(this.map_params.map_width,this.map_params.map_height));
-    this.index = 0;
-    this.container.id = 0;
-    this.nodes = [];
-    this.stack = [];
     this.rooms = [];
-    this.build();    
+    while (this.rooms.length < this.map_params.min_room_count) {
+      this.container = new Rec(new Point(0,0), new Point(this.map_params.map_width,this.map_params.map_height));
+      this.index = 0;
+      this.container.id = 0;
+      this.nodes = [];
+      this.stack = [];
+      this.rooms = [];
+      this.build();    
+    }
   }
 
   build() {
@@ -41,13 +45,15 @@ export default class Bsp {
     let end_condition_met = false;
     let rec;
     let parts;
+    let passes = 0;
 
-    while(this.stack.length > 0 &&  !end_condition_met) {
+    while(this.stack.length > 0 &&  !end_condition_met  && passes < 100) {
       rec = this.stack.pop();
       if (rec.getArea() < this.map_params.min_room_area) {
         end_condition_met = true;
       }
       if (this.splitCheck(rec)) {
+        console.log('split ');
         parts = rec.divide(rec.getDivideOrientation(),this.getSplitPercent());
         this.index++;
         parts[0].id = this.index;
@@ -60,18 +66,24 @@ export default class Bsp {
       else {
         this.nodes.push(rec);
       }
+      passes++;
     }
 
     // build rooms
+    console.log(this.nodes.length + ' nodes before build rooms');
     for (let i = 0; i < this.nodes.length; i++) {
        let room = this.nodes[i].fitRoom(this.map_params);
        if (room) {
          this.rooms.push(room);
        }
     }
+    console.log(this.rooms.length + ' rooms after build rooms');
 
-    this.buildMst();
-    this.buildCorridors();
+    console.log('min room count = ' + this.map_params.min_room_count );
+    if (this.rooms.length >= this.map_params.min_room_count) {
+      this.buildMst();
+      this.buildCorridors();
+    }
   }
 
   getSplitPercent() {
@@ -81,12 +93,26 @@ export default class Bsp {
     
 
   getSplitChance(rec) {
-    const multiple = rec.getArea() / this.map_params.min_room_area;
-      //console.log(multiple);
-    var chance = (multiple - 1) * 0.06;
-      //console.log('chance = ' + chance);
-      //return 1;
-    return chance;
+    let chance_map = [
+      {min_mult: 0, max_mult: 1, chance: 0},
+      {min_mult: 1, max_mult: 2, chance: 0.1},
+      {min_mult: 2, max_mult: 4, chance: 0.25},
+      {min_mult: 4, max_mult: 8, chance: 0.5},
+      {min_mult: 8, max_mult: 16, chance: 0.75},
+      {min_mult: 16, max_mult: 32, chance: 0.8},
+      {min_mult: 32, max_mult: 64, chance: 0.95},
+      {min_mult: 64, max_mult: 128, chance: 1},
+    ];
+
+    const area = rec.getArea();
+    const multiple = area / this.map_params.min_room_area;
+    for (var i = 0; i < chance_map.length; i++) {
+      if (multiple >= chance_map[i].min_mult && multiple < chance_map[i].max_mult) {
+        return chance_map[i].chance;
+      }
+    }
+
+    return 1;
   }
 
   splitCheck(rec) {

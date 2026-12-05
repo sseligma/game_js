@@ -14,5 +14,6 @@ export default class MapParams {
       this.min_room_height = 6;
       this.min_room_width = 6;
       this.min_room_area = 36;
+      this.min_room_count = 4;
     }
   }

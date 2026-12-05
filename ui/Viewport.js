@@ -79,6 +79,8 @@ export default class Viewport {
     }    
 
     this.camera = new Rec(new Point(x1,y1),new Point(x2,y2));
+    console.log(this.camera);
+    console.log(this.player.location);
 
   }
 

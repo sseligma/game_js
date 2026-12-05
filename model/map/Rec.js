@@ -7,6 +7,18 @@ export default class Rec {
    constructor(p1,p2) {
       this.p1 = p1;
       this.p2 = p2;
+      // make sure points are sorted left to right, top to bottom
+      if (p1.x > p2.x) {
+        let p1x = p2.x;
+        let p1y = p2.y;
+        let p2x = p1.x;
+        let p2y = p1.y;
+        p1.x = p1x;
+        p1.y = p1y;
+        p2.x = p2x;
+        p2.y = p2y; 
+        console.log("SWAP POINTS");
+      }
       this.width = this.p2.x - this.p1.x;
       this.height = this.p2.y - this.p1.y;
       this.center = new Point( Math.ceil((p1.x + p2.x)/2),Math.ceil((p1.y + p2.y)/2) );
@@ -108,6 +120,7 @@ export default class Rec {
           slice = new Rec(new Point(this.p2.x - amount, this.p1.y), new Point(this.p2.x, this.p2.y));
           break;
         default:
+          console.log('missing side ' + side)
           slice = new Rec(new Point(0,0), new Point(0,0));
           break;
       }
@@ -321,20 +334,22 @@ export default class Rec {
     }
   
     getRandomPoint() {
-      let x_offset = Math.ceil(this.getWidth() * Math.random());
-      let y_offset = Math.ceil(this.getHeight() * Math.random());
+      let x_offset = Math.floor(this.getWidth() * Math.random());
+      let y_offset = Math.floor(this.getHeight() * Math.random());
       return new Point(this.p1.x + x_offset,this.p1.y + y_offset);
     }
 
-    render(tile_width, tile_height) {
-      return;
-      //console.log('render p1.x = ' + this.p1.x + ' p1.y = ' + this.p1.y + ' p2.x = ' + this.p2.x + ' p2.y = ' + this.p2.y);
-      //console.log('render tile_width = ' + tile_width + ' tile_height = ' + tile_height);
-      if (arguments.length == 2) {
-        this.color = randomColor();
+    randomColor() {
+      const randomColor = '#' + Math.floor(Math.random() * 16777215).toString(16).padStart(6, '0'); 
+      return randomColor;
+
+    }
+    render(ctx, tile_width, tile_height) {
+      if (arguments.length == 3) {
+        this.color = this.randomColor();
       }
       else {
-        this.color =  colorNameToRgb(arguments[2]);
+        this.color =  colorNameToRgb(arguments[3]);
       }
       ctx.fillStyle = 'rgb(' + this.color[0] + ',' + this.color[1] + ',' + this.color[2] + ',' + this.color[3] + ')';
       ctx.fillRect(this.p1.x * tile_width, this.p1.y * tile_height, this.getWidth() * tile_width, this.getHeight() * tile_height);

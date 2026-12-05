@@ -17,6 +17,8 @@ export default class Map {
   constructor(map_params) {
     this.id = crypto.randomUUID();
     this.map_params = map_params;
+    this.max_x = this.map_params.map_width - 1;
+    this.max_y = this.map_params.map_height - 1;
     this.tiles = [];
     switch (map_params.map_type) {
       case 'dungeon':
@@ -29,6 +31,8 @@ export default class Map {
             this.tiles = bsp.getTiles();
             this.rooms = bsp.rooms;
             this.corridors = bsp.corridors;
+            this.mst = bsp.mst;
+            this.corridorBuilder = bsp.corridorBuilder;
             break;
         }
         break; 
@@ -49,6 +53,7 @@ export default class Map {
   }
 
   getStartPosition() {
-    return this.rooms[Math.floor(this.rooms.length * Math.random())].getRandomPoint();
+    let r = Math.floor(Math.random() * this.rooms.length);
+    return this.rooms[r].getRandomPoint();
   }
 }

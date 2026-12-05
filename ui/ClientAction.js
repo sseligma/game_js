@@ -34,7 +34,11 @@ export default class ClientAction {
   static movePlayer = function(direction) {
     let player = game.actors[game.player_id];
     let locations = game.worlds[game.world_id].maps[game.map_id].locations;
-    let location  = { ...game.actors[game.player_id].location };
+    let max_x = game.worlds[game.world_id].maps[game.map_id].max_x;
+    let max_y = game.worlds[game.world_id].maps[game.map_id].max_y;
+    let location  = {x: player.location.x, y: player.location.y};
+    //let x = player.location.x;
+    //let y = player
     console.log('move player ' + direction);
     switch(direction) {
       case ClientAction.direction.NORTH:
@@ -67,19 +71,19 @@ export default class ClientAction {
         break;    
     }
 
-    // we need to make sure location is open tile mightbe diff than location type but for now use tile 2
-    if (locations[location.y][location.x].location_type == 2) {
-      if (location.y <= locations.length && location.x <= locations[0].length) {
+    // we need to make sure location is open tile migh tbe diff than location type but for now use tile 2
+    if (location.y < max_y && location.x < max_x) {    
+      if (locations[location.y][location.x].location_type == 2) {
         player.location.y = location.y;
         player.location.x = location.x;
         viewport.render(); 
       }
       else {
-        console.log('out of bounds');
+        console.log('blocked');
       }
     }
     else {
-      console.log('blocked');
+      console.log('out of bounds');
     }
 
   }
