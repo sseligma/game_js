@@ -21,7 +21,7 @@ export default class Rec {
       }
       this.width = this.p2.x - this.p1.x;
       this.height = this.p2.y - this.p1.y;
-      this.center = new Point( Math.ceil((p1.x + p2.x)/2),Math.ceil((p1.y + p2.y)/2) );
+      this.setCenter();
       this.edge = {
         'top': new Edge(new Point(this.p1.x, this.p1.y), new Point(this.p2.x, this.p1.y), 'top'),
         'right': new Edge(new Point(this.p2.x, this.p1.y), new Point(this.p2.x, this.p2.y), 'right'),
@@ -51,6 +51,10 @@ export default class Rec {
       return (this.p2.x - this.p1.x) * (this.p2.y - this.p1.y);
     }
     
+    setCenter() {
+      this.center = new Point( Math.ceil((this.p1.x + this.p2.x)/2),Math.ceil((this.p1.y + this.p2.y)/2) );
+    }
+
     /* get position of target rec relative to this rec */
     getRelativePosition(rec) {
       //console.log(rec);
@@ -125,6 +129,7 @@ export default class Rec {
           break;
       }
 
+      slice.side = side; // debugging
       return slice;
     }
 
@@ -329,7 +334,9 @@ export default class Rec {
   
       // Debug corners
       //ctx.fillText(room.p1.x + ',' + room.p1.y, (room.p1.x * this.map_params.tile_width),(room.p1.y *  this.map_params.tile_height) );
-  
+
+      // We need to recalc the center after points have been modified
+      room.setCenter();
       return room;
     }
   

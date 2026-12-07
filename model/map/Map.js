@@ -1,5 +1,6 @@
 import Bsp from './Bsp.js';
 import LocationData from '../location/LocationData.js';
+import GameObject from '../game_object/GameObject.js';
 
 export default class Map {
 
@@ -38,6 +39,7 @@ export default class Map {
         break; 
     }
     this.buildLocations();
+    this.generateObjects();
   }
 
   buildLocations() {
@@ -55,5 +57,28 @@ export default class Map {
   getStartPosition() {
     let r = Math.floor(Math.random() * this.rooms.length);
     return this.rooms[r].getRandomPoint();
+  }
+
+  getRandomLocation() {
+    switch(this.map_params.map_type) {
+      case 'deungeon':
+        switch(this.map_params.map_algorithm) {
+          case 'bsp':
+            let type = Math.random() > 0.10 ? 'room' : 'corridor';
+            console.log(type);
+            break;
+        }
+        break;
+    }
+    // this.locations[y][x] 
+  }
+
+  generateObjects() {
+    console.log('Generate Objects');
+    let num_objects = this.rooms.length * 10;
+    for(let i = 0; i < num_objects; i++) {
+      let obj = new GameObject({type: 'gold',name: 'gold', quantity: Math.ceil(Math.random() * 100),tile:6});
+      this.getRandomLocation();
+    } 
   }
 }

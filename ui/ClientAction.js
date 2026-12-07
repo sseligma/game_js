@@ -31,6 +31,11 @@ export default class ClientAction {
     document.getElementById('console').innerHTML = content;
   }
 
+  static floor_tiles = [
+    2,
+    4
+  ];
+
   static movePlayer = function(direction) {
     let player = game.actors[game.player_id];
     let locations = game.worlds[game.world_id].maps[game.map_id].locations;
@@ -73,7 +78,7 @@ export default class ClientAction {
 
     // we need to make sure location is open tile migh tbe diff than location type but for now use tile 2
     if (location.y < max_y && location.x < max_x) {    
-      if (locations[location.y][location.x].location_type == 2) {
+      if (ClientAction.floor_tiles.indexOf(locations[location.y][location.x].location_type) != -1) {
         player.location.y = location.y;
         player.location.x = location.x;
         viewport.render(); 

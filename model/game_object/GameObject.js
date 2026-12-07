@@ -61,18 +61,15 @@ export default class GameObject extends Entity {
   static objectType = {
     actor: {
       type: 'actor',
-      base_table: 'actor'
     },
     item: {
       type: 'item',
     },
     money: {
       type: 'money',
-      base_table: 'game_object'
     },
     gold: {
       type: 'gold',
-      base_table: 'game_object',
       group_together: true,
       money: true,
     },
@@ -101,7 +98,6 @@ export default class GameObject extends Entity {
     },
     longsword: {
       type: 'longsword',
-      base_table: 'game_object',
       weildable_item: true,
       melee_weapon: true,
       two_handed: true,
