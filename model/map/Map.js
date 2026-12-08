@@ -61,11 +61,21 @@ export default class Map {
 
   getRandomLocation() {
     switch(this.map_params.map_type) {
-      case 'deungeon':
+      case 'dungeon':
         switch(this.map_params.map_algorithm) {
           case 'bsp':
             let type = Math.random() > 0.10 ? 'room' : 'corridor';
-            console.log(type);
+            switch(type) {
+              case 'room':
+                let r = Math.floor(Math.random() * this.rooms.length);
+                return this.rooms[r].getRandomPoint();
+                break;
+              case 'corridor':
+                let c = Math.floor(Math.random() * this.corridorBuilder.corridors.length);
+                let s = Math.floor(Math.random() * this.corridorBuilder.corridors[c].sections.length);
+                return this.corridorBuilder.corridors[c].sections[s].getRandomPoint();
+                break;
+            }
             break;
         }
         break;
@@ -75,10 +85,12 @@ export default class Map {
 
   generateObjects() {
     console.log('Generate Objects');
-    let num_objects = this.rooms.length * 10;
+    let num_objects = this.rooms.length * 2;
     for(let i = 0; i < num_objects; i++) {
       let obj = new GameObject({type: 'gold',name: 'gold', quantity: Math.ceil(Math.random() * 100),tile:6});
-      this.getRandomLocation();
+      let point = this.getRandomLocation();
+      console.log(point);
+      this.locations[point.y][point.x].object_data[obj.id] = obj;
     } 
   }
 }
