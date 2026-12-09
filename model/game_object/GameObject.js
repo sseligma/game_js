@@ -116,10 +116,10 @@ export default class GameObject extends Entity {
 	  'type',
 	  'name',
 	  'location',
-    'parent_type',
-    'parent_id',
+    'parent_type', // NOT NEEDED?
+    'parent_id', // NOT NEEDED?
     'attributes',
-    'placement_type',
+    'placement_type', // NOT NEEDED?
     'quantity',
     'tile'
     ];

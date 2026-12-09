@@ -89,8 +89,11 @@ export default class Map {
     for(let i = 0; i < num_objects; i++) {
       let obj = new GameObject({type: 'gold',name: 'gold', quantity: Math.ceil(Math.random() * 100),tile:6});
       let point = this.getRandomLocation();
-      console.log(point);
       this.locations[point.y][point.x].object_data[obj.id] = obj;
     } 
+  }
+
+  static getObjectsAtLocation(location) {
+    return game.worlds[location.world_id].maps[location.map_id].locations[location.y][location.x].object_data;
   }
 }

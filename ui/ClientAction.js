@@ -1,3 +1,6 @@
+
+import Map from './../model/map/Map.js';
+
 export default class ClientAction {
 
   static  actions = {
@@ -176,26 +179,18 @@ export default class ClientAction {
   }
 
   static pickupObject = function() {
-    let location = GameData.character.getLocation();
-    console.log(location);
-    let object_id = null;
-    let keys = null;
-    if (GameData.location_data.location[location.x] != undefined 
-      && GameData.location_data.location[location.x][location.y] != undefined
-      && GameData.location_data.location[location.x][location.y]['object_data'] != undefined) {
-      keys = Object.keys(GameData.location_data.location[location.x][location.y]['object_data'])
-      object_id = keys[0];
-      console.log('pickup object: ' + object_id);
-      socket.emit('action', {
-        action_type: 'pickup_object',
-        object_id: object_id,
-      });
-  
+    let location = game.actors[game.player_id].location;
+    let object_data = Map.getObjectsAtLocation(location);
+    // todo add multiple object suppoty
+    let object_id = Object.keys(object_data);
+    let obj = object_data[object_id];
+    let object_type = obj.type;
+    if (obj.object_type_attributes.money) {
+      // increase the money counts
+      game.player.counts[object_type] += obj.quantity;
+      // remove the money opject from the object data
+      delete object_data[object_id];
     }
-    else {
-      console.log('there is nothing to pick up');
-    } 
-    console.log('pickup');
   }
 
   static dropObject = function(index) {
