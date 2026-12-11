@@ -72,6 +72,7 @@ export default class GameObject extends Entity {
       type: 'gold',
       group_together: true,
       money: true,
+      tile: 6,
     },
     silver: {
       type: 'silver',
@@ -98,6 +99,7 @@ export default class GameObject extends Entity {
     },
     longsword: {
       type: 'longsword',
+      tile: 7,
       weildable_item: true,
       melee_weapon: true,
       two_handed: true,

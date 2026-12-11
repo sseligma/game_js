@@ -1,6 +1,28 @@
-<canvas id="gameCanvas" width="640" height="640" style="border: 1px solid red;">
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Unearthed</title>
+    <!-- Local Bootstrap CSS -->
+    <link rel="stylesheet" href="css/bootstrap/bootstrap.min.css">
+
+        <!-- Local Bootstrap JS Bundle -->
+     <script src="js/jquery-3.7.1.min.js"></script>
+     <script src="js/jquery-ui.min.js"></script>
+    <script src="js/bootstrap/bootstrap.bundle.min.js"></script>
+
+  </head>
+  <body>
+
+    <canvas id="gameCanvas" width="640" height="640" style="border: 1px solid red;">
   Fallback text: Your browser does not support the HTML canvas.
 </canvas>
+
+<div id="modal-wrapper" ></div>
+
+  </body>
+</html>
 
 <script type="module">
   import Game from './model/game/Game.js';
@@ -10,13 +32,14 @@
   import Input from './ui/Input.js';
   import ClientAction from './ui/ClientAction.js';
   import GameObject from './model/game_object/GameObject.js';
-  
+  import Template from './ui/Template.js';  
 
   window['canvas'] = document.getElementById('gameCanvas');
   window['context'] = canvas.getContext('2d');
   window['tileset'] = new Image();
   window['game'] = new Game();
   window['input'] = new Input(window);
+  window['template'] = new Template();
   tileset.onload = () => {
     window['viewport'] = new Viewport(game);
     viewport.render();

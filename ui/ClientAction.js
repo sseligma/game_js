@@ -191,39 +191,27 @@ export default class ClientAction {
       // remove the money opject from the object data
       delete object_data[object_id];
     }
+    else {
+      game.player.inventory.pack[object_id] = obj;
+      delete object_data[object_id];
+    }
   }
 
-  static dropObject = function(index) {
-    console.log(GameData.character.inventory);
-    if (index == undefined) {
+  static dropObject = function(id) {
+    if (id == undefined) {
       window.input_context = input_context.INVENTORY; 
-      $( "#dialog" ).dialog({
-        autoOpen: true,
-        resizable: false,
-        buttons: {
-          "Cancel": function () {
-            window.input_context = input_context.MOVE_PLAYER; 
-            $(this).dialog("close");
-          }
-        },
-        open: function () {
-          var item;
-          let markup = '<div>Which item do you want to drop?</div><ul class="inventory">';
-  
-          for (const key in GameData.character.inventory) {
-            item = GameData.character.inventory[key];
-            markup += `<li>${item.quantity} ${GameData.character.inventory[key].name}</li>`; 
-          }
-          markup += '</ul>';
-  
-          $(this).html(markup);
-        },
-        close: function( event, ui ) {
-          window.input_context = input_context.MOVE_PLAYER; 
-        },
-        title: 'Drop item',
-        modal: true
-      });  
+      const el = template.html('modal',{title: 'zzzz', body: 'aaaaa'});
+      document.getElementById('modal-wrapper').replaceChildren(el);
+      const modalElement = document.getElementById('ui-modal');
+      const modalInstance = bootstrap.Modal.getOrCreateInstance(modalElement);
+      modalElement.addEventListener('hidden.bs.modal', function (event) {
+        input_context = 'inventory';
+      });
+      modalElement.addEventListener('hidden.bs.modal', function (event) {
+        input_context = 'move_player';
+      });
+
+      modalInstance.show();
     }
     else {
       console.log('drop item at index ' + index);

@@ -98,12 +98,6 @@ export default class Viewport {
     sy = gy * this.tile_height; 
     dx = ( (x - offset_x) * this.tile_width);
     dy = ( (y - offset_y) * this.tile_height); 
-    if (tile == 6) {
-      console.log(sx);
-      console.log(sy);
-      console.log(dx);
-      console.log(dy);
-    }
     context.drawImage(tileset, sx, sy, 16, 16, dx, dy, this.tile_width, this.tile_height);
   }
 

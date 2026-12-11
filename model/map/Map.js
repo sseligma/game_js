@@ -85,12 +85,22 @@ export default class Map {
 
   generateObjects() {
     console.log('Generate Objects');
+    //gold
     let num_objects = this.rooms.length * 2;
     for(let i = 0; i < num_objects; i++) {
       let obj = new GameObject({type: 'gold',name: 'gold', quantity: Math.ceil(Math.random() * 100),tile:6});
       let point = this.getRandomLocation();
       this.locations[point.y][point.x].object_data[obj.id] = obj;
     } 
+
+    // longsword
+    num_objects = this.rooms.length;
+    for(let i = 0; i < num_objects; i++) {
+      let obj = new GameObject({type: 'longsword',name: 'longsword', quantity: 1,tile:7});
+      let point = this.getRandomLocation();
+      this.locations[point.y][point.x].object_data[obj.id] = obj;
+    } 
+
   }
 
   static getObjectsAtLocation(location) {
