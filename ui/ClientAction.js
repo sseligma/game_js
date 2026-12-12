@@ -200,7 +200,7 @@ export default class ClientAction {
   static dropObject = function(id) {
     if (id == undefined) {
       window.input_context = input_context.INVENTORY; 
-      const el = template.html('modal',{title: 'zzzz', body: 'aaaaa'});
+      const el = template.html('modal',{title: 'Drop Item', body: template.inventoryList()});
       document.getElementById('modal-wrapper').replaceChildren(el);
       const modalElement = document.getElementById('ui-modal');
       const modalInstance = bootstrap.Modal.getOrCreateInstance(modalElement);
