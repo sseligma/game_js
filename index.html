@@ -40,7 +40,7 @@
   window['game'] = new Game();
   window['input_context'] = Input.input_context.MOVE_PLAYER;
   window['input'] = new Input(window);
-  //window['client_action'] = new ClientAction(window);
+  window['client_action'] = new ClientAction(window);
   window['template'] = new Template();
   tileset.onload = () => {
     window['viewport'] = new Viewport(game);

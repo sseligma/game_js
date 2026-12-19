@@ -1,8 +1,25 @@
 
 import Input from './Input.js';
-import Map from './../model/map/Map.js';
+import Map from '../model/map/Map.js';
 
 export default class ClientAction {
+
+  constructor(win) {
+    this.win = win;
+    this.doc = win.document;
+
+    this.doc.addEventListener("DOMContentLoaded", () => {
+      const el = template.html('modal',{title: '', body: ''});
+      win['modalWrapper'] = this.doc.getElementById('modal-wrapper');
+      win['modalWrapper'].replaceChildren(el);
+      win['modalElement'] = this.doc.getElementById('ui-modal');
+      win['modalInstance'] = bootstrap.Modal.getOrCreateInstance(win['modalElement']);
+      win['modalElement'].addEventListener('hidden.bs.modal', function (event) {
+        input_context = 'move_player';
+      });
+    });
+
+  }
 
   static  actions = {
     JOIN_GAME: 'join_game',
@@ -33,6 +50,16 @@ export default class ClientAction {
 
   static showMessage(content) {
     document.getElementById('console').innerHTML = content;
+  }
+
+  static setModal(params) {
+    if (params.title != undefined) {
+      document.querySelector('#ui-modal .modal-title').innerHTML = params.title;
+    }
+
+    if (params.body != undefined) {
+      document.querySelector('#ui-modal .modal-body').innerHTML = params.body;
+    }
   }
 
   static floor_tiles = [
@@ -97,63 +124,6 @@ export default class ClientAction {
 
   }
 
-  /*    var defer = q.defer();
-    Character.get({id: this.session.character.id}).then(character => {
-      let location = character.location;
-      this.response.original_location = {x: location.x, y: location.y};
-      console.log(this.direction) ;    
-      switch(this.direction) {
-        case Action.direction.NORTH:
-          location.y--;
-          break;
-        case Action.direction.NORTH_EAST:
-          location.y--;
-          location.x++;
-          break;
-        case Action.direction.EAST:
-          location.x++;
-          break;
-        case Action.direction.SOUTH_EAST:
-          location.y++;
-          location.x++;
-          break;
-        case Action.direction.SOUTH:
-          location.y++;
-          break;
-        case Action.direction.SOUTH_WEST:
-          location.y++;
-          location.x--;
-          break;
-        case Action.direction.WEST:
-          location.x--;
-          break;
-        case Action.direction.NORTH_WEST:
-          location.y--;
-          location.x--;
-          break;    
-      } 
-  
-      this.canMove(location).then(result => {
-        if (result) {
-          character.setLocation(location).then(result => {
-            this.response.location = location.getData();
-            return defer.resolve(this.response);
-          });
-        }
-        else {
-          this.response.errors.push('blocked');
-          return defer.resolve(this.response);
-        }  
-      }).catch(err => {
-        console.log(err);
-        return defer.reject(err);
-      });
-        
-    }).catch(err => {
-      console.log(err);
-      return defer.reject(err);
-    });
-*/
   static exitGame = function() {
     // Link to open the dialog
 	  $( "#dialog" ).dialog({
@@ -188,7 +158,9 @@ export default class ClientAction {
 
     console.log(keys);
     // return if there is nothing to pickup
-    if (!keys) {
+    if (keys.length == 0) {
+      console.log('no leuys');
+      window.input_context = 'move_player';
       return;
     }
     
@@ -206,17 +178,8 @@ export default class ClientAction {
 
     if (object_id == undefined) {
       window.input_context = Input.input_context.PICKUP_OBJECT;
-      
-      const el = template.html('modal',{title: 'Pickup Item', body: template.objectList()});
-      document.getElementById('modal-wrapper').replaceChildren(el);
-      let modalElement = document.getElementById('ui-modal');
-      let modalInstance = bootstrap.Modal.getOrCreateInstance(modalElement);
-      modalElement.addEventListener('hidden.bs.modal', function (event) {
-        window.input_context = Input.input_context.PICKUP_OBJECT;
-      });
-      modalElement.addEventListener('hidden.bs.modal', function (event) {
-        input_context = 'move_player';
-      });
+
+      ClientAction.setModal({title: 'Pickup Item', body: template.objectList()});
 
       const pickupLink = document.querySelector('.pickup-object');
       pickupLink.addEventListener('click', (event) => {
@@ -239,26 +202,21 @@ export default class ClientAction {
         game.player.inventory.pack[object_id] = obj;
         delete object_data[object_id];
       }
-      window.input_context = Input.input_context.MOVE_PLAYER;
-      //let modalElement = document.getElementById('ui-modal');
-      //let modalInstance = bootstrap.Modal.getOrCreateInstance(modalElement);
-      //modalInstance.close();
+      modalInstance.hide();
+
     }
   }
 
   static dropObject = function(id) {
+    if (Object.keys(game.player.inventory.pack).length == 0) {
+      window.input_context = 'move_player';
+      return;
+    } 
+
     window.input_context = Input.input_context.DROP_OBJECT; 
     if (id == undefined) {
-      const el = template.html('modal',{title: 'Drop Item', body: template.inventoryList()});
-      document.getElementById('modal-wrapper').replaceChildren(el);
-      const modalElement = document.getElementById('ui-modal');
-      const modalInstance = bootstrap.Modal.getOrCreateInstance(modalElement);
-      modalElement.addEventListener('hidden.bs.modal', function (event) {
-        input_context = 'drop_object';
-      });
-      modalElement.addEventListener('hidden.bs.modal', function (event) {
-        input_context = 'move_player';
-      });
+      input_context = 'drop_object';
+      ClientAction.setModal({title: 'Drop Item', body: template.inventoryList()});
 
       const dropLink = document.querySelector('.drop-object');
       dropLink.addEventListener('click', (event) => {
@@ -276,8 +234,6 @@ export default class ClientAction {
       }
 
       if (game.player.inventory.pack[id] != undefined) {
-        const modalElement = document.getElementById('ui-modal');
-        const modalInstance = bootstrap.Modal.getOrCreateInstance(modalElement);
         let location = game.actors[game.player_id].location;
         let object_data = Map.getObjectsAtLocation(location);
         object_data[id] = game.player.inventory.pack[id];
