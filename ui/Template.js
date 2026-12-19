@@ -1,3 +1,4 @@
+import Map from './../model/map/Map.js';
 export default class Template {
 
   constructor() {
@@ -34,9 +35,23 @@ export default class Template {
     let keys = Object.keys(items);
     
     let html = `
-      <ul>
-      ${keys.map((key,index) => `<li><a data-object-id="${key}" class="drop-object">${String.fromCharCode(index + 97)}. ${items[key].name}</a></li>`).join('')}
-      </ul>
+      <ol type="a">
+      ${keys.map((key,index) => `<li><a data-object-id="${key}" class="drop-object">${items[key].name}</a></li>`).join('')}
+      </ol>
+    `;
+
+    return html;
+  }
+
+  objectList() {
+    let location = game.actors[game.player_id].location;
+    let object_data = Map.getObjectsAtLocation(location);
+    let keys = Object.keys(object_data);
+    
+    let html = `
+      <ol type="a">
+      ${keys.map((key,index) => `<li><a data-object-id="${key}" class="pickup-object">${object_data[key].name}</a></li>`).join('')}
+      </ol>
     `;
 
     return html;

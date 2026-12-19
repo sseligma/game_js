@@ -1,4 +1,5 @@
 
+import Input from './Input.js';
 import Map from './../model/map/Map.js';
 
 export default class ClientAction {
@@ -178,51 +179,112 @@ export default class ClientAction {
     });
   }
 
-  static pickupObject = function() {
+  static pickupObject = function(id) {
+
+    console.log('id = ' + id);
     let location = game.actors[game.player_id].location;
     let object_data = Map.getObjectsAtLocation(location);
-    // todo add multiple object suppoty
-    let object_id = Object.keys(object_data);
-    let obj = object_data[object_id];
-    let object_type = obj.type;
-    if (obj.object_type_attributes.money) {
-      // increase the money counts
-      game.player.counts[object_type] += obj.quantity;
-      // remove the money opject from the object data
-      delete object_data[object_id];
-    }
-    else {
-      game.player.inventory.pack[object_id] = obj;
-      delete object_data[object_id];
-    }
-  }
+    let keys = Object.keys(object_data);
 
-  static dropObject = function(id) {
-    if (id == undefined) {
-      window.input_context = input_context.INVENTORY; 
-      const el = template.html('modal',{title: 'Drop Item', body: template.inventoryList()});
+    console.log(keys);
+    // return if there is nothing to pickup
+    if (!keys) {
+      return;
+    }
+    
+    let object_id = null;
+
+    // if there is only one object at the location, select it
+    if (keys.length == 1) {
+      object_id = keys[0];
+    }
+    // if an int id is passed, get the object id at that index 
+    else if (parseInt(id) != NaN) {
+      object_id = keys[parseInt(id)];
+      console.log(object_id);
+    }
+
+    if (object_id == undefined) {
+      window.input_context = Input.input_context.PICKUP_OBJECT;
+      
+      const el = template.html('modal',{title: 'Pickup Item', body: template.objectList()});
       document.getElementById('modal-wrapper').replaceChildren(el);
-      const modalElement = document.getElementById('ui-modal');
-      const modalInstance = bootstrap.Modal.getOrCreateInstance(modalElement);
+      let modalElement = document.getElementById('ui-modal');
+      let modalInstance = bootstrap.Modal.getOrCreateInstance(modalElement);
       modalElement.addEventListener('hidden.bs.modal', function (event) {
-        input_context = 'inventory';
+        window.input_context = Input.input_context.PICKUP_OBJECT;
       });
       modalElement.addEventListener('hidden.bs.modal', function (event) {
         input_context = 'move_player';
       });
 
+      const pickupLink = document.querySelector('.pickup-object');
+      pickupLink.addEventListener('click', (event) => {
+        let object_id = event.target.getAttribute('data-object-id');
+        ClientAction.pickupObject(object_id); 
+      });
+
       modalInstance.show();
     }
     else {
-      console.log('drop item at index ' + index);
-      // make sure inventory index is defined
-      let inventory_keys = Object.keys(GameData.character.inventory);
-      if (inventory_keys[index] != undefined) {
-        socket.emit('action', {
-          action_type: 'drop_object',
-          object_id: inventory_keys[index],
-        });
-  
+      let obj = object_data[object_id];
+      let object_type = obj.type;
+      if (obj.object_type_attributes.money) {
+        // increase the money counts
+        game.player.counts[object_type] += obj.quantity;
+        // remove the money opject from the object data
+        delete object_data[object_id];
+      }
+      else {
+        game.player.inventory.pack[object_id] = obj;
+        delete object_data[object_id];
+      }
+      window.input_context = Input.input_context.MOVE_PLAYER;
+      //let modalElement = document.getElementById('ui-modal');
+      //let modalInstance = bootstrap.Modal.getOrCreateInstance(modalElement);
+      //modalInstance.close();
+    }
+  }
+
+  static dropObject = function(id) {
+    window.input_context = Input.input_context.DROP_OBJECT; 
+    if (id == undefined) {
+      const el = template.html('modal',{title: 'Drop Item', body: template.inventoryList()});
+      document.getElementById('modal-wrapper').replaceChildren(el);
+      const modalElement = document.getElementById('ui-modal');
+      const modalInstance = bootstrap.Modal.getOrCreateInstance(modalElement);
+      modalElement.addEventListener('hidden.bs.modal', function (event) {
+        input_context = 'drop_object';
+      });
+      modalElement.addEventListener('hidden.bs.modal', function (event) {
+        input_context = 'move_player';
+      });
+
+      const dropLink = document.querySelector('.drop-object');
+      dropLink.addEventListener('click', (event) => {
+        let object_id = event.target.getAttribute('data-object-id');
+        ClientAction.dropObject(object_id); 
+      });
+
+      modalInstance.show();
+    }
+    else {
+      // if an integer is passed from a keyboard drop command, get the object id using id as the index
+      if (parseInt(id) != NaN) {
+        const keys = Object.keys(game.player.inventory.pack);
+        id = keys[parseInt(id)];
+      }
+
+      if (game.player.inventory.pack[id] != undefined) {
+        const modalElement = document.getElementById('ui-modal');
+        const modalInstance = bootstrap.Modal.getOrCreateInstance(modalElement);
+        let location = game.actors[game.player_id].location;
+        let object_data = Map.getObjectsAtLocation(location);
+        object_data[id] = game.player.inventory.pack[id];
+        delete game.player.inventory.pack[id];
+        modalInstance.hide();
+        console.log('you dropped ' + id);
+
       }
       else {
         console.log('you do not have that object');
