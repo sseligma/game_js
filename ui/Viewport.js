@@ -98,12 +98,6 @@ export default class Viewport {
     sy = gy * this.tile_height; 
     dx = ( (x - offset_x) * this.tile_width);
     dy = ( (y - offset_y) * this.tile_height); 
-    if (tile == 6) {
-      console.log(sx);
-      console.log(sy);
-      console.log(dx);
-      console.log(dy);
-    }
     context.drawImage(tileset, sx, sy, 16, 16, dx, dy, this.tile_width, this.tile_height);
   }
 
@@ -116,19 +110,25 @@ export default class Viewport {
     var dx;
     var dy;
     var tile;
+    var object_keys;
     for (var y = this.camera.p1.y; y <= this.camera.p2.y; y++) {
       for (var x = this.camera.p1.x; x <= this.camera.p2.x; x++) {
         try {
           tile = this.locations[y][x].tile;
+          this.drawTile(x,y,offset_x,offset_y,tile);
+
+          // render objects at this location
+          Object.keys(this.locations[y][x].object_data).forEach((key) => {
+            this.drawTile(x,y,offset_x,offset_y,this.locations[y][x].object_data[key].tile);
+          });
         }
         catch (e) {
           console.log('error finding tile at x = ' + x + ' y = ' + y);
         }
-        this.drawTile(x,y,offset_x,offset_y,tile);
-
+        // render objects
       }
     }
-    
+
     // render objects and actors
     let actor_keys = Object.keys(game.actors);
     //console.log(actor_keys);

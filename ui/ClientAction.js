@@ -1,4 +1,25 @@
+
+import Input from './Input.js';
+import Map from '../model/map/Map.js';
+
 export default class ClientAction {
+
+  constructor(win) {
+    this.win = win;
+    this.doc = win.document;
+
+    this.doc.addEventListener("DOMContentLoaded", () => {
+      const el = template.html('modal',{title: '', body: ''});
+      win['modalWrapper'] = this.doc.getElementById('modal-wrapper');
+      win['modalWrapper'].replaceChildren(el);
+      win['modalElement'] = this.doc.getElementById('ui-modal');
+      win['modalInstance'] = bootstrap.Modal.getOrCreateInstance(win['modalElement']);
+      win['modalElement'].addEventListener('hidden.bs.modal', function (event) {
+        input_context = 'move_player';
+      });
+    });
+
+  }
 
   static  actions = {
     JOIN_GAME: 'join_game',
@@ -30,6 +51,21 @@ export default class ClientAction {
   static showMessage(content) {
     document.getElementById('console').innerHTML = content;
   }
+
+  static setModal(params) {
+    if (params.title != undefined) {
+      document.querySelector('#ui-modal .modal-title').innerHTML = params.title;
+    }
+
+    if (params.body != undefined) {
+      document.querySelector('#ui-modal .modal-body').innerHTML = params.body;
+    }
+  }
+
+  static floor_tiles = [
+    2,
+    4
+  ];
 
   static movePlayer = function(direction) {
     let player = game.actors[game.player_id];
@@ -73,7 +109,7 @@ export default class ClientAction {
 
     // we need to make sure location is open tile migh tbe diff than location type but for now use tile 2
     if (location.y < max_y && location.x < max_x) {    
-      if (locations[location.y][location.x].location_type == 2) {
+      if (ClientAction.floor_tiles.indexOf(locations[location.y][location.x].location_type) != -1) {
         player.location.y = location.y;
         player.location.x = location.x;
         viewport.render(); 
@@ -88,63 +124,6 @@ export default class ClientAction {
 
   }
 
-  /*    var defer = q.defer();
-    Character.get({id: this.session.character.id}).then(character => {
-      let location = character.location;
-      this.response.original_location = {x: location.x, y: location.y};
-      console.log(this.direction) ;    
-      switch(this.direction) {
-        case Action.direction.NORTH:
-          location.y--;
-          break;
-        case Action.direction.NORTH_EAST:
-          location.y--;
-          location.x++;
-          break;
-        case Action.direction.EAST:
-          location.x++;
-          break;
-        case Action.direction.SOUTH_EAST:
-          location.y++;
-          location.x++;
-          break;
-        case Action.direction.SOUTH:
-          location.y++;
-          break;
-        case Action.direction.SOUTH_WEST:
-          location.y++;
-          location.x--;
-          break;
-        case Action.direction.WEST:
-          location.x--;
-          break;
-        case Action.direction.NORTH_WEST:
-          location.y--;
-          location.x--;
-          break;    
-      } 
-  
-      this.canMove(location).then(result => {
-        if (result) {
-          character.setLocation(location).then(result => {
-            this.response.location = location.getData();
-            return defer.resolve(this.response);
-          });
-        }
-        else {
-          this.response.errors.push('blocked');
-          return defer.resolve(this.response);
-        }  
-      }).catch(err => {
-        console.log(err);
-        return defer.reject(err);
-      });
-        
-    }).catch(err => {
-      console.log(err);
-      return defer.reject(err);
-    });
-*/
   static exitGame = function() {
     // Link to open the dialog
 	  $( "#dialog" ).dialog({
@@ -170,71 +149,98 @@ export default class ClientAction {
     });
   }
 
-  static pickupObject = function() {
-    let location = GameData.character.getLocation();
-    console.log(location);
+  static pickupObject = function(id) {
+
+    console.log('id = ' + id);
+    let location = game.actors[game.player_id].location;
+    let object_data = Map.getObjectsAtLocation(location);
+    let keys = Object.keys(object_data);
+
+    console.log(keys);
+    // return if there is nothing to pickup
+    if (keys.length == 0) {
+      console.log('no leuys');
+      window.input_context = 'move_player';
+      return;
+    }
+    
     let object_id = null;
-    let keys = null;
-    if (GameData.location_data.location[location.x] != undefined 
-      && GameData.location_data.location[location.x][location.y] != undefined
-      && GameData.location_data.location[location.x][location.y]['object_data'] != undefined) {
-      keys = Object.keys(GameData.location_data.location[location.x][location.y]['object_data'])
+
+    // if there is only one object at the location, select it
+    if (keys.length == 1) {
       object_id = keys[0];
-      console.log('pickup object: ' + object_id);
-      socket.emit('action', {
-        action_type: 'pickup_object',
-        object_id: object_id,
+    }
+    // if an int id is passed, get the object id at that index 
+    else if (parseInt(id) != NaN) {
+      object_id = keys[parseInt(id)];
+      console.log(object_id);
+    }
+
+    if (object_id == undefined) {
+      window.input_context = Input.input_context.PICKUP_OBJECT;
+
+      ClientAction.setModal({title: 'Pickup Item', body: template.objectList()});
+
+      const pickupLink = document.querySelector('.pickup-object');
+      pickupLink.addEventListener('click', (event) => {
+        let object_id = event.target.getAttribute('data-object-id');
+        ClientAction.pickupObject(object_id); 
       });
-  
+
+      modalInstance.show();
     }
     else {
-      console.log('there is nothing to pick up');
-    } 
-    console.log('pickup');
+      let obj = object_data[object_id];
+      let object_type = obj.type;
+      if (obj.object_type_attributes.money) {
+        // increase the money counts
+        game.player.counts[object_type] += obj.quantity;
+        // remove the money opject from the object data
+        delete object_data[object_id];
+      }
+      else {
+        game.player.inventory.pack[object_id] = obj;
+        delete object_data[object_id];
+      }
+      modalInstance.hide();
+
+    }
   }
 
-  static dropObject = function(index) {
-    console.log(GameData.character.inventory);
-    if (index == undefined) {
-      window.input_context = input_context.INVENTORY; 
-      $( "#dialog" ).dialog({
-        autoOpen: true,
-        resizable: false,
-        buttons: {
-          "Cancel": function () {
-            window.input_context = input_context.MOVE_PLAYER; 
-            $(this).dialog("close");
-          }
-        },
-        open: function () {
-          var item;
-          let markup = '<div>Which item do you want to drop?</div><ul class="inventory">';
-  
-          for (const key in GameData.character.inventory) {
-            item = GameData.character.inventory[key];
-            markup += `<li>${item.quantity} ${GameData.character.inventory[key].name}</li>`; 
-          }
-          markup += '</ul>';
-  
-          $(this).html(markup);
-        },
-        close: function( event, ui ) {
-          window.input_context = input_context.MOVE_PLAYER; 
-        },
-        title: 'Drop item',
-        modal: true
-      });  
+  static dropObject = function(id) {
+    if (Object.keys(game.player.inventory.pack).length == 0) {
+      window.input_context = 'move_player';
+      return;
+    } 
+
+    window.input_context = Input.input_context.DROP_OBJECT; 
+    if (id == undefined) {
+      input_context = 'drop_object';
+      ClientAction.setModal({title: 'Drop Item', body: template.inventoryList()});
+
+      const dropLink = document.querySelector('.drop-object');
+      dropLink.addEventListener('click', (event) => {
+        let object_id = event.target.getAttribute('data-object-id');
+        ClientAction.dropObject(object_id); 
+      });
+
+      modalInstance.show();
     }
     else {
-      console.log('drop item at index ' + index);
-      // make sure inventory index is defined
-      let inventory_keys = Object.keys(GameData.character.inventory);
-      if (inventory_keys[index] != undefined) {
-        socket.emit('action', {
-          action_type: 'drop_object',
-          object_id: inventory_keys[index],
-        });
-  
+      // if an integer is passed from a keyboard drop command, get the object id using id as the index
+      if (parseInt(id) != NaN) {
+        const keys = Object.keys(game.player.inventory.pack);
+        id = keys[parseInt(id)];
+      }
+
+      if (game.player.inventory.pack[id] != undefined) {
+        let location = game.actors[game.player_id].location;
+        let object_data = Map.getObjectsAtLocation(location);
+        object_data[id] = game.player.inventory.pack[id];
+        delete game.player.inventory.pack[id];
+        modalInstance.hide();
+        console.log('you dropped ' + id);
+
       }
       else {
         console.log('you do not have that object');

@@ -18,6 +18,9 @@ export default class Entity {
     		this[fields[i]] = this.params[fields[i]];
     	}
     }
+    if (this.id == undefined) {
+      this.id = crypto.randomUUID();
+    }
   }
 
   getId() {

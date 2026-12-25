@@ -2,21 +2,22 @@ import ClientAction from './ClientAction.js';
 
 export default class Input{
 
+  static input_context = {
+    MOVE_PLAYER : 'move_player',
+    INVENTORY : 'inventory',
+    PICKUP_OBJECT: 'pickup_object',
+    DROP_OBJECT: 'drop_object',
+  }
+
   constructor(win) {
     this.win = win;
     this.doc = win.document;
     //super(); // 
+
     this.win.addEventListener('keydown', this.getInput.bind(this));
     this.win.addEventListener('userInput', (e) => {
       this.handleUserInput(e);
     });
-
-    const input_context = {
-      MOVE_PLAYER : 'move_player',
-      INVENTORY : 'inventory',
-    }
-
-    window['input_context'] = input_context.MOVE_PLAYER; 
 
     this.actions = {
       JOIN_GAME : 'join_game',
@@ -128,19 +129,31 @@ export default class Input{
         }
       },
       '65' : {
-        'inventory' : {
+        'pickup_object' : {
+          'action' : this.actions.PICKUP_OBJECT,
+          'extra' : 0
+        },
+        'drop_object' : {
           'action' : this.actions.DROP_OBJECT,
           'extra' : 0
         }
       },
       '66' : {
-        'inventory' : {
+        'pickup_object' : {
+          'action' : this.actions.PICKUP_OBJECT,
+          'extra' : 1
+        },
+        'drop_object' : {
           'action' : this.actions.DROP_OBJECT,
           'extra' : 1
         }
       },
       '67' : {
-        'inventory' : {
+        'pickup_object' : {
+          'action' : this.actions.PICKUP_OBJECT,
+          'extra' : 2
+        },
+        'drop_object' : {
           'action' : this.actions.DROP_OBJECT,
           'extra' : 2
         }
@@ -155,6 +168,7 @@ export default class Input{
     var input;
     e = e || window.event;
     console.log(e.keyCode);
+    console.log(window.input_context);
 
     if (this.inputs[e.keyCode][window.input_context] != undefined) {
       input = this.inputs[e.keyCode][window.input_context];
@@ -186,7 +200,7 @@ export default class Input{
         ClientAction.exitGame();
         break;
       case ClientAction.actions.PICKUP_OBJECT:
-        ClientAction.pickupObject();
+        ClientAction.pickupObject(e.detail.input.extra);
         break;
       case ClientAction.actions.DROP_OBJECT:
         ClientAction.dropObject(e.detail.input.extra);

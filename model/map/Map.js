@@ -1,5 +1,6 @@
 import Bsp from './Bsp.js';
 import LocationData from '../location/LocationData.js';
+import GameObject from '../game_object/GameObject.js';
 
 export default class Map {
 
@@ -38,6 +39,7 @@ export default class Map {
         break; 
     }
     this.buildLocations();
+    this.generateObjects();
   }
 
   buildLocations() {
@@ -55,5 +57,53 @@ export default class Map {
   getStartPosition() {
     let r = Math.floor(Math.random() * this.rooms.length);
     return this.rooms[r].getRandomPoint();
+  }
+
+  getRandomLocation() {
+    switch(this.map_params.map_type) {
+      case 'dungeon':
+        switch(this.map_params.map_algorithm) {
+          case 'bsp':
+            let type = Math.random() > 0.10 ? 'room' : 'corridor';
+            switch(type) {
+              case 'room':
+                let r = Math.floor(Math.random() * this.rooms.length);
+                return this.rooms[r].getRandomPoint();
+                break;
+              case 'corridor':
+                let c = Math.floor(Math.random() * this.corridorBuilder.corridors.length);
+                let s = Math.floor(Math.random() * this.corridorBuilder.corridors[c].sections.length);
+                return this.corridorBuilder.corridors[c].sections[s].getRandomPoint();
+                break;
+            }
+            break;
+        }
+        break;
+    }
+    // this.locations[y][x] 
+  }
+
+  generateObjects() {
+    console.log('Generate Objects');
+    //gold
+    let num_objects = this.rooms.length * 2;
+    for(let i = 0; i < num_objects; i++) {
+      let obj = new GameObject({type: 'gold',name: 'gold', quantity: Math.ceil(Math.random() * 100),tile:6});
+      let point = this.getRandomLocation();
+      this.locations[point.y][point.x].object_data[obj.id] = obj;
+    } 
+
+    // longsword
+    num_objects = this.rooms.length;
+    for(let i = 0; i < num_objects; i++) {
+      let obj = new GameObject({type: 'longsword',name: 'longsword', quantity: 1,tile:7});
+      let point = this.getRandomLocation();
+      this.locations[point.y][point.x].object_data[obj.id] = obj;
+    } 
+
+  }
+
+  static getObjectsAtLocation(location) {
+    return game.worlds[location.world_id].maps[location.map_id].locations[location.y][location.x].object_data;
   }
 }

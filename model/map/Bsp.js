@@ -57,10 +57,10 @@ export default class Bsp {
         parts = rec.divide(rec.getDivideOrientation(),this.getSplitPercent());
         this.index++;
         parts[0].id = this.index;
-        console.log(parts[0].id + ' parent is ' + parts[0].parent);
+        //console.log(parts[0].id + ' parent is ' + parts[0].parent);
         this.index++;
         parts[1].id = this.index;
-        console.log(parts[1].id + ' parent is ' + parts[1].parent);
+        //console.log(parts[1].id + ' parent is ' + parts[1].parent);
         this.stack.push(...parts); 
       }
       else {
@@ -218,7 +218,7 @@ export default class Bsp {
           rec = corridor.sections[s];
           for(y = rec.p1.y; y < rec.p2.y; y++) {
             for(x = rec.p1.x; x < rec.p2.x; x++) {
-              tiles[y][x] = 2;
+              tiles[y][x] = 4;
             }
           }        
         } 
